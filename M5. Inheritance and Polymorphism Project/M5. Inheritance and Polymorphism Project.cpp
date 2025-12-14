@@ -33,7 +33,7 @@ public:
        *I gave up the (int) after the name after this one lmao*
     */ 
     void printemployee() const {
-        cout << "Name of Employee: " << name << endl;
+        cout << "Name of the Employee: " << name << endl;
         cout << "The Employee Number: " << emplnum << endl;
         cout << "The Date Hired: " << hiredate << endl;
     }
@@ -67,7 +67,7 @@ public:
 	 */
     void printproductionworker() const {
         printemployee();
-        cout << "Shift: " << (shift == 1 ? "Day" : "Night") << endl;
+        cout << "Shift Worked: " << (shift == 1 ? "Day" : "Night") << endl;
         cout << "The Hourly Rate: " << hourlyrate << "$" << endl;
     }
 };
