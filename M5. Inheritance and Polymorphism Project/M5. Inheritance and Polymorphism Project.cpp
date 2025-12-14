@@ -102,7 +102,7 @@ public:
     void printshiftsupervisor() const {
         printemployee();
         cout << "Annual Salary: " << annualsalary << "$" << endl;
-        cout << "Annual Bonus:" << annualbonus << "$" << endl;
+        cout << "Annual Bonus: " << annualbonus << "$" << endl;
     }
 };
 
@@ -141,7 +141,7 @@ public:
 
     void printteamleader() const {
         printproductionworker();
-        cout << "The monthly bonus is:" << monthlybonus << "$" << endl;
+        cout << "The monthly bonus is: " << monthlybonus << "$" << endl;
         cout << "The amount of required training hours are: " << requiredtraininghours << endl;
         cout << "Attended Training Hours: " << attendedtraininghours << endl;
     }
@@ -157,7 +157,7 @@ int main() {
      All test objects are created and displayed.
     */
 
-    cout << "\n Production Workers \n";
+    cout << "\n***Production Workers***\n";
 
     productionworker pw1("Alice", 101, "01/10/2020", 1, 17.48);
     productionworker pw2("Bob", 102, "03/15/2021", 2, 22.75);
@@ -166,15 +166,14 @@ int main() {
     cout << endl;
     pw2.printproductionworker();
 
-    cout << "\n Shift Supervisor \n";
+    cout << "\n***Shift Supervisor***\n";
     shiftsupervisor ss("Sam Supervisr", 201, "06/01/2018", 75000, 5000);
     ss.printshiftsupervisor();
 
-    cout << "\n Team Leader \n";
+    cout << "\n***Team Leader***\n";
     teamleader tl("jHON LEADER", 301, "09/20/2019", 1, 28.00, 1000, 40, 35);
     tl.printteamleader();
 
-    // Postcondition: Program ends successfully after displaying all information.
     return 0;
 }
 
