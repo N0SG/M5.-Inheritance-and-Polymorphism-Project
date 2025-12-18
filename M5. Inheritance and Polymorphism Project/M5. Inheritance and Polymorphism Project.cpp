@@ -5,177 +5,136 @@
 #include <string>
 using namespace std;
 
-// Employee Base Class!
-class employee {
+// Basic Shape Class
+class basicshape {
 private:
+    double area;
     string name;
-    int emplnum;
-    string hiredate;
 
 public:
 
-    /*
-     Constructor
-     It's precondition
-     The string n needs to contain a valid name, num is for a valid employee number, and date contains a valid hire date string.
-     It's Postcondition
-     The employee object is created with the name (n), employee number(num), and hire date (date) initialized.
-    */
-    employee(string n, int num, string date)
-        : name(n), emplnum(num), hiredate(date) {
+    // The setter for the area
+    void setarea(double a) {
+        area = a;
     }
 
-    /* Prints employee information
-       It's Precondition
-       The employee object needs to be properly initialized.
-       It's Postcondition 
-       The employee's name (name), number (emplnum), and hire date (hiredate) are displayed!
-       *I gave up the (int) after the name after this one lmao*
-    */ 
-    void printemployee() const {
-        cout << "Name of the Employee: " << name << endl;
-        cout << "The Employee Number: " << emplnum << endl;
-        cout << "The Date Hired: " << hiredate << endl;
+    // The getter for area
+    double getarea() const {
+        return area;
     }
+
+    // The setter for the names
+    void setname(const string& n) {
+        name = n;
+    }
+
+    // The getter for name
+    string getname() const {
+        return name;
+    }
+
+    // Pure virtual function to calculate area
+    virtual void calcarea() = 0;
 };
 
-// Production Worker Derived Class
-class productionworker : public employee {
+// Circle Class 
+class circle : public basicshape {
 private:
-    int shift;          
-    double hourlyrate;
+    double xcenter;
+    double ycenter;
+    double radius;
 
 public:
 
-    /*
-     Constructor
-     It's precondition
-     Employee data has to be valid, shift needs to be either 1 or 2 ( day or night), and hourly rate has to be a positive number.
-     It's Postcondition
-     A productionworker object is created with the employee and production worker data initialized.
-    */
-    productionworker(string n, int num, string date, int s, double rate)
-        : employee(n, num, date), shift(s), hourlyrate(rate) {
+    // Constructor for circle the class
+    circle(double x, double y, double r, const string& n = "circle")
+        : xcenter(x), ycenter(y), radius(r) {
+        setname(n);
+        calcarea();
     }
 
-	/*
-     Prints production worker information
-     It's precondition
-     The productionworker object has to be properly initialized.
-     Postcondition
-     It displays employee info specifically the shift, and hourly rate.
-	 */
-    void printproductionworker() const {
-        printemployee();
-        cout << "Shift Worked: " << (shift == 1 ? "Day" : "Night") << endl;
-        cout << "The Hourly Rate: " << hourlyrate << "$" << endl;
+    // Calculates the area of the circle w/ 1000 digits of pi lmao
+    void calcarea() override {
+        double area = 3.1415926535897932384626433832795028841971693993751058209749445923078164062862089986280348253421170679821480865132823066470938446095505822317253594081284811174502841027019385211055596446229489549303819644288109756659334461284756482337867831652712019091456485669234603486104543266482133936072602491412737245870066063155881748815209209628292540917153643678925903600113305305488204665213841469519415116094330572703657595919530921861173819326117931051185480744623799627495673518857527248912279381830119491298336733624406566430860213949463952247371907021798609437027705392171762931767523846748184676694051320005681271452635608277857713427577896091736371787214684409012249534301465495853710507922796892589235420199561121290219608640344181598136297747713099605187072113499999983729780499510597317328160963185950244594553469083026425223082533446850352619311881710100031378387528865875332083814206171776691473035982534904287554687311595628638823537875937519577818577805321712268066130019278766111959092164201989 * radius * radius;
+        setarea(area);
     }
+
+    // Getters for the circles parts (or attributes?)
+    double getxcenter() const { return xcenter; }
+    double getycenter() const { return ycenter; }
+    double getradius() const { return radius; }
 };
 
-// SHift Supervisor Derived Class
-class shiftsupervisor : public employee {
+// Rectangle class
+class rectangle : public basicshape {
 private:
-    double annualsalary;
-    double annualbonus;
+    double length;
+    double width;
 
 public:
 
-    /*
-     Constructor
-     It's precondition 
-     The employee data needs to be valid, salary and bonus need to be a positive number.
-     It's postcondition
-     A shiftsupervisor object is created with salary and bonus set.
-    */
-    shiftsupervisor(string n, int num, string date,
-        double salary, double bonus)
-        : employee(n, num, date), annualsalary(salary), annualbonus(bonus) {
+    // Constructor for the rectangle class
+    rectangle(double l, double w, const string& n = "rectangle")
+        : length(l), width(w) {
+        setname(n);
+        calcarea();
     }
 
-    /*
-     Prints shift supervisor information
-     It's precondition
-     The shiftSupervisor object has been properly initialized.
-     Postcondition
-     It displays employee info specifically the annual salary, and bonus.
-    */
-    void printshiftsupervisor() const {
-        printemployee();
-        cout << "Annual Salary: " << annualsalary << "$" << endl;
-        cout << "Annual Bonus: " << annualbonus << "$" << endl;
+    // Calculate area of the rectangle
+    void calcarea() override {
+        setarea(length * width);
     }
+
+    // Getters for rectangle attributes (length and width)
+    double getLength() const { return length; }
+    double getWidth() const { return width; }
 };
 
-// Team Leader Derived Class
-class teamleader : public productionworker {
+// The square Class 
+class square : public rectangle {
 private:
-    double monthlybonus;
-    int requiredtraininghours;
-    int attendedtraininghours;
+    double side;
 
 public:
 
-	/*
-     Constructor
-     It's precondition
-     All employee and production worker data is valid,training hours are non-negative values.
-     It's postcondition
-     An object gets created named teamleader object with the bonus and training data sets.
-	*/
-    teamleader(string n, int num, string date,
-        int shift, double rate,
-        double bonus, int required, int attended)
-        : productionworker(n, num, date, shift, rate),
-        monthlybonus(bonus),
-        requiredtraininghours(required),
-        attendedtraininghours(attended) {
+    // Constructor for square class
+    square(double s, const string& n = "square")
+        : rectangle(s, s, n), side(s) {
+        setname(n);
     }
 
-    /*
-     This prints team leader information
-     It's precondition
-     The TeamLeader object has to have been properly initialized.
-     It's postcondition
-     It displays the employee, production worker, and team leader details.
-	*/
-
-    void printteamleader() const {
-        printproductionworker();
-        cout << "The monthly bonus is: " << monthlybonus << "$" << endl;
-        cout << "The amount of required training hours are: " << requiredtraininghours << endl;
-        cout << "Attended Training Hours: " << attendedtraininghours << endl;
-    }
+    // Getter for the side of a square
+    double getside() const { return side; }
 };
 
-// The main squeeze (function)
+// THE MAIN PROGRAM
 int main() {
 
-    /*
-     Precondition
-     It's Program starts.
-     It's Postcondition
-     All test objects are created and displayed.
-    */
+    // Array of basicshape pointers 
+    basicshape* shapes[5];
 
-    cout << "\n***Production Workers***\n";
+    shapes[0] = new rectangle(4, 5, "Rectangle 1");
+    shapes[1] = new rectangle(6, 3, "Rectangle 2");
+    shapes[2] = new circle(0, 0, 3, "Circle 1");
+    shapes[3] = new circle(2, 2, 5, "Circle 2");
+    shapes[4] = new square(4, "Square 1");
 
-    productionworker pw1("Alice", 101, "01/10/2020", 1, 17.48);
-    productionworker pw2("Bob", 102, "03/15/2021", 2, 22.75);
+    // Displays the name and area of each of the shapes
+    for (int i = 0; i < 5; i++) {
+        cout << shapes[i]->getname()
+            << " Area: "
+            << shapes[i]->getarea()
+            << endl;
+    }
 
-    pw1.printproductionworker();
-    cout << endl;
-    pw2.printproductionworker();
-
-    cout << "\n***Shift Supervisor***\n";
-    shiftsupervisor ss("Sam Supervisr", 201, "06/01/2018", 75000, 5000);
-    ss.printshiftsupervisor();
-
-    cout << "\n***Team Leader***\n";
-    teamleader tl("jHON LEADER", 301, "09/20/2019", 1, 28.00, 1000, 40, 35);
-    tl.printteamleader();
+    // Clean up clean up 
+    for (int i = 0; i < 5; i++) {
+        delete shapes[i];
+    }
 
     return 0;
 }
+
 
 
 // Run program: Ctrl + F5 or Debug > Start Without Debugging menu
